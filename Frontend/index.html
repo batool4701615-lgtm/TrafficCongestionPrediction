@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TrafficAI | Congestion Prediction</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                🚦
+            </div>
+
+            <div>
+                <h2>TrafficAI</h2>
+                <span>Prediction System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="#dashboard"
+               class="nav-item active">
+
+                <span>▦</span>
+                Dashboard
+
+            </a>
+
+
+            <a href="#prediction"
+               class="nav-item">
+
+                <span>◉</span>
+                Prediction
+
+            </a>
+
+
+            <a href="#models"
+               class="nav-item">
+
+                <span>▥</span>
+                ML Models
+
+            </a>
+
+
+            <a href="#statistics"
+               class="nav-item">
+
+                <span>◌</span>
+                Statistics
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="model-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>Model Online</strong>
+                    <small>Random Forest Ready</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    MACHINE LEARNING SYSTEM
+                </p>
+
+                <h1>
+                    Traffic Congestion Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    Predict traffic conditions using historical
+                    traffic data and machine learning.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+
+                    <span class="status-dot"></span>
+
+                    System Active
+
+                </div>
+
+                <div class="date-box">
+
+                    📅
+                    <span id="currentDate">
+                        --/--/----
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             DASHBOARD STATS
+        ========================================== -->
+
+        <section id="dashboard"
+                 class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    📊
+                </div>
+
+                <div>
+
+                    <p>Total Records</p>
+
+                    <h3>5,952</h3>
+
+                    <span>
+                        Historical traffic records
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p>Random Forest</p>
+
+                    <h3>95.80%</h3>
+
+                    <span>
+                        Model accuracy
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🌳
+                </div>
+
+                <div>
+
+                    <p>Decision Tree</p>
+
+                    <h3>94.12%</h3>
+
+                    <span>
+                        Model accuracy
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    🚗
+                </div>
+
+                <div>
+
+                    <p>Avg. Vehicles</p>
+
+                    <h3>109</h3>
+
+                    <span>
+                        Per traffic record
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             MAIN GRID
+        ========================================== -->
+
+        <section class="main-grid">
+
+
+            <!-- =====================================
+                 PREDICTION FORM
+            ====================================== -->
+
+            <div id="prediction"
+                 class="card prediction-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PREDICTION
+                        </span>
+
+                        <h2>
+                            Enter Traffic Conditions
+                        </h2>
+
+                        <p>
+                            Provide the current traffic information
+                            to predict congestion.
+                        </p>
+
+                    </div>
+
+                    <div class="model-badge">
+                        🌲 Random Forest
+                    </div>
+
+                </div>
+
+
+
+                <form id="predictionForm">
+
+
+                    <!-- TIME -->
+
+                    <div class="form-section">
+
+                        <h3>
+                            🕐 Time Information
+                        </h3>
+
+
+                        <div class="form-row">
+
+
+                            <div class="form-group">
+
+                                <label for="hour">
+                                    Hour
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="hour"
+                                    min="0"
+                                    max="23"
+                                    value="18"
+                                    required
+                                >
+
+                                <small>
+                                    0 - 23
+                                </small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="minute">
+                                    Minute
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="minute"
+                                    min="0"
+                                    max="59"
+                                    value="30"
+                                    required
+                                >
+
+                                <small>
+                                    0 - 59
+                                </small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="date">
+                                    Date
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="date"
+                                    min="1"
+                                    max="31"
+                                    value="15"
+                                    required
+                                >
+
+                                <small>
+                                    Day of month
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="day">
+                                Day of Week
+                            </label>
+
+                            <select id="day"
+                                    required>
+
+                                <option value="0">
+                                    Monday
+                                </option>
+
+                                <option value="1">
+                                    Tuesday
+                                </option>
+
+                                <option value="2">
+                                    Wednesday
+                                </option>
+
+                                <option value="3">
+                                    Thursday
+                                </option>
+
+                                <option value="4"
+                                        selected>
+                                    Friday
+                                </option>
+
+                                <option value="5">
+                                    Saturday
+                                </option>
+
+                                <option value="6">
+                                    Sunday
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- VEHICLES -->
+
+                    <div class="form-section">
+
+                        <h3>
+                            🚗 Vehicle Information
+                        </h3>
+
+
+                        <div class="vehicle-grid">
+
+
+                            <div class="vehicle-input">
+
+                                <div class="vehicle-label">
+                                    <span class="vehicle-icon">
+                                        🚗
+                                    </span>
+
+                                    <div>
+                                        <label for="cars">
+                                            Cars
+                                        </label>
+
+                                        <small>
+                                            Passenger cars
+                                        </small>
+                                    </div>
+                                </div>
+
+
+                                <input
+                                    type="number"
+                                    id="cars"
+                                    min="0"
+                                    value="180"
+                                    required
+                                >
+
+                            </div>
+
+
+
+                            <div class="vehicle-input">
+
+                                <div class="vehicle-label">
+
+                                    <span class="vehicle-icon">
+                                        🏍️
+                                    </span>
+
+                                    <div>
+
+                                        <label for="bikes">
+                                            Bikes
+                                        </label>
+
+                                        <small>
+                                            Motorcycles
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <input
+                                    type="number"
+                                    id="bikes"
+                                    min="0"
+                                    value="80"
+                                    required
+                                >
+
+                            </div>
+
+
+
+                            <div class="vehicle-input">
+
+                                <div class="vehicle-label">
+
+                                    <span class="vehicle-icon">
+                                        🚌
+                                    </span>
+
+                                    <div>
+
+                                        <label for="buses">
+                                            Buses
+                                        </label>
+
+                                        <small>
+                                            Public transport
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <input
+                                    type="number"
+                                    id="buses"
+                                    min="0"
+                                    value="40"
+                                    required
+                                >
+
+                            </div>
+
+
+
+                            <div class="vehicle-input">
+
+                                <div class="vehicle-label">
+
+                                    <span class="vehicle-icon">
+                                        🚚
+                                    </span>
+
+                                    <div>
+
+                                        <label for="trucks">
+                                            Trucks
+                                        </label>
+
+                                        <small>
+                                            Heavy vehicles
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <input
+                                    type="number"
+                                    id="trucks"
+                                    min="0"
+                                    value="25"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TOTAL -->
+
+                        <div class="total-vehicles">
+
+                            <div>
+
+                                <span>
+                                    Total Vehicles
+                                </span>
+
+                                <small>
+                                    Automatically calculated
+                                </small>
+
+                            </div>
+
+                            <strong id="totalVehicles">
+                                325
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="resetButton"
+                            class="secondary-button">
+
+                            Reset
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            id="predictButton"
+                            class="primary-button">
+
+                            <span>
+                                🔮
+                            </span>
+
+                            Predict Traffic
+
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 RESULT CARD
+            ====================================== -->
+
+            <div class="card result-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PREDICTION RESULT
+                        </span>
+
+                        <h2>
+                            Current Traffic
+                        </h2>
+
+                    </div>
+
+                    <span class="live-badge">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+
+                <div id="resultContent"
+                     class="result-content">
+
+
+                    <div class="result-placeholder">
+
+                        <div class="placeholder-icon">
+                            🚦
+                        </div>
+
+                        <h3>
+                            Ready to Predict
+                        </h3>
+
+                        <p>
+                            Enter traffic conditions on the left
+                            and click <strong>Predict Traffic</strong>
+                            to get a congestion prediction.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             MODEL SECTION
+        ========================================== -->
+
+        <section id="models"
+                 class="section-card card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="section-label">
+                        MACHINE LEARNING
+                    </span>
+
+                    <h2>
+                        Model Performance
+                    </h2>
+
+                    <p>
+                        Comparison of the machine learning models
+                        trained on the traffic dataset.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="model-comparison">
+
+
+                <div class="model-row">
+
+                    <div class="model-name">
+
+                        <div class="model-circle blue-circle">
+                            DT
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Decision Tree
+                            </strong>
+
+                            <span>
+                                Single decision tree classifier
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-container">
+
+                        <div class="progress-info">
+
+                            <span>
+                                Accuracy
+                            </span>
+
+                            <strong>
+                                94.12%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill decision-tree"
+                                style="width: 94.12%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="model-row">
+
+                    <div class="model-name">
+
+                        <div class="model-circle green-circle">
+                            RF
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Random Forest
+                            </strong>
+
+                            <span>
+                                Ensemble of decision trees
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-container">
+
+                        <div class="progress-info">
+
+                            <span>
+                                Accuracy
+                            </span>
+
+                            <strong>
+                                95.80%
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill random-forest"
+                                style="width: 95.80%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="best-model">
+
+                <span class="trophy">
+                    🏆
+                </span>
+
+                <div>
+
+                    <strong>
+                        Best Performing Model
+                    </strong>
+
+                    <p>
+                        Random Forest achieved the highest
+                        accuracy of <strong>95.80%</strong>.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             STATISTICS
+        ========================================== -->
+
+        <section id="statistics"
+                 class="bottom-grid">
+
+
+            <!-- TRAFFIC DISTRIBUTION -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            DATASET
+                        </span>
+
+                        <h2>
+                            Traffic Distribution
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="distribution">
+
+
+                    <div class="distribution-row">
+
+                        <div class="distribution-label">
+
+                            <span class="traffic-dot low"></span>
+
+                            Low
+
+                        </div>
+
+                        <strong>
+                            834
+                        </strong>
+
+                        <div class="distribution-bar">
+
+                            <div
+                                class="distribution-fill low-fill"
+                                style="width: 23%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="distribution-row">
+
+                        <div class="distribution-label">
+
+                            <span class="traffic-dot normal"></span>
+
+                            Normal
+
+                        </div>
+
+                        <strong>
+                            3,610
+                        </strong>
+
+                        <div class="distribution-bar">
+
+                            <div
+                                class="distribution-fill normal-fill"
+                                style="width: 100%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="distribution-row">
+
+                        <div class="distribution-label">
+
+                            <span class="traffic-dot high"></span>
+
+                            High
+
+                        </div>
+
+                        <strong>
+                            371
+                        </strong>
+
+                        <div class="distribution-bar">
+
+                            <div
+                                class="distribution-fill high-fill"
+                                style="width: 10.3%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="distribution-row">
+
+                        <div class="distribution-label">
+
+                            <span class="traffic-dot heavy"></span>
+
+                            Heavy
+
+                        </div>
+
+                        <strong>
+                            1,137
+                        </strong>
+
+                        <div class="distribution-bar">
+
+                            <div
+                                class="distribution-fill heavy-fill"
+                                style="width: 31.5%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DATASET INFO -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            DATASET
+                        </span>
+
+                        <h2>
+                            Dataset Information
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dataset-info">
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Total Records
+                        </span>
+
+                        <strong>
+                            5,952
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Training Records
+                        </span>
+
+                        <strong>
+                            4,761
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Testing Records
+                        </span>
+
+                        <strong>
+                            1,191
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Traffic Classes
+                        </span>
+
+                        <strong>
+                            4
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Invalid Records
+                        </span>
+
+                        <strong class="success-text">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span>
+                            Duplicate Records
+                        </span>
+
+                        <strong class="success-text">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <footer>
+
+            <div>
+
+                <strong>
+                    TrafficAI
+                </strong>
+
+                <span>
+                    Machine Learning Traffic Prediction System
+                </span>
+
+            </div>
+
+
+            <div>
+
+                Built with
+                <strong>
+                    C++ • HTML • CSS • JavaScript
+                </strong>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
